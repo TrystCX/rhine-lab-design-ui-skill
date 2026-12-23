@@ -1,0 +1,306 @@
+/* ==========================================================================
+   RHINE LAB DESIGN SYSTEM · TOKENS & WIDE-SCREEN SCALE (v4.0)
+   同源明暗双态：[data-rhine-theme="corporate"] × [data-rhine-mode="light" | "dark"]
+   宽屏 100% 缩放方案 A：rem 阶梯根字号（16 → 17 → 18.5 → 20px），零 zoom 副作用
+   ========================================================================== */
+
+:root {
+  /* 6 级语义圆角阶梯（外圆润 · 内精密） */
+  --rl-radius-none: 0px;
+  --rl-radius-xs: 4px;
+  --rl-radius-sm: 6px;
+  --rl-radius-md: 8px;
+  --rl-radius-lg: 12px;
+  --rl-radius-pill: 9999px;
+
+  /* 统一三档机械刻度动效参数 */
+  --rl-ease-snap: cubic-bezier(0.2, 0.85, 0.3, 1);
+  --rl-ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+  --rl-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --rl-dur-micro: 140ms;
+  --rl-dur-expand: 280ms;
+  --rl-dur-exit: 160ms;
+
+  /* 4px/rem 空间阶梯 */
+  --rl-space-1: 0.25rem;
+  --rl-space-2: 0.5rem;
+  --rl-space-3: 0.75rem;
+  --rl-space-4: 1rem;
+  --rl-space-5: 1.25rem;
+  --rl-space-6: 1.5rem;
+  --rl-space-8: 2rem;
+  --rl-space-10: 2.5rem;
+  --rl-space-12: 3rem;
+
+  /* 舒适排版阶梯（100% 缩放下饱满清晰，无蚁字） */
+  --rl-text-display: 2rem;
+  --rl-text-h1: 1.5rem;
+  --rl-text-h2: 1.1875rem;
+  --rl-text-h3: 0.96875rem;
+  --rl-text-body: 0.9375rem;
+  --rl-text-reading: 1rem;
+  --rl-text-ui: 0.875rem;
+  --rl-text-meta: 0.78125rem;
+  --rl-text-mono: 0.75rem;
+
+  /* 容器与顶栏（宽屏解放至 108rem ≈ 1728–2160px） */
+  --rl-container-max: 108rem;
+  --rl-topbar-height: 3.5rem;
+
+  /* 字体三角色 */
+  --rl-font-sans: 'Inter', 'MiSans', 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --rl-font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Cascadia Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --rl-font-watermark: 'Oswald', 'Inter', sans-serif;
+}
+
+/* 宽屏自适应 rem 阶梯根字号：100% 浏览器缩放即获饱满阅读尺度 */
+html {
+  font-size: 16px;
+  scrollbar-gutter: stable;
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1680px) {
+  html {
+    font-size: 18.5px;
+  }
+}
+
+@media (min-width: 2100px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================================================
+   亮色主态：DAYLIGHT LAB（高明度洁净实验室冷白）
+   ========================================================================== */
+:root,
+[data-rhine-theme='corporate'],
+[data-rhine-mode='light'] {
+  color-scheme: light;
+
+  --rl-bg: #f4f5f6;
+  --rl-surface: #ffffff;
+  --rl-surface-elevated: #eceef0;
+  --rl-surface-recessed: #eceef0;
+  --rl-surface-hover: #e4e7ea;
+  --rl-surface-pressed: #d8dde2;
+  --rl-surface-inverse: #16181a;
+  --rl-surface-glass: rgba(255, 255, 255, 0.82);
+
+  --rl-ink: #16181a;
+  --rl-ink-secondary: #4b525b;
+  --rl-ink-muted: #636b75;
+  --rl-ink-inverse: #ffffff;
+
+  --rl-grid: #e2e5e9;
+  --rl-border: #c9cfd6;
+  --rl-grid-strong: #7d8690;
+  --rl-control-bg: #ffffff;
+  --rl-control-border: #d5dbe2;
+  --rl-control-bevel: none;
+
+  /* 品牌信号色（亮橙底强制叠深墨字） */
+  --rl-accent-signal: #e85d1f;
+  --rl-accent-ink: #16181a;
+  --rl-accent-text: #b53d0b;
+  --rl-accent-soft: rgba(232, 93, 31, 0.1);
+
+  --rl-teal: #0e8a7e;
+  --rl-teal-text: #0b6e65;
+  --rl-teal-soft: rgba(14, 138, 126, 0.1);
+
+  /* 独立焦点环蓝 */
+  --rl-focus-ring: #1f5aa8;
+
+  /* 四态健康色 */
+  --rl-signal-nominal: #18754b;
+  --rl-signal-nominal-soft: rgba(24, 117, 75, 0.11);
+  --rl-signal-standby: #57606a;
+  --rl-signal-standby-soft: rgba(99, 107, 117, 0.12);
+  --rl-signal-caution: #965b00;
+  --rl-signal-caution-soft: rgba(150, 91, 0, 0.11);
+  --rl-signal-fault: #b82b26;
+  --rl-signal-fault-soft: rgba(184, 43, 38, 0.1);
+
+  /* 精密背景大气层 */
+  --rl-dot-grid-color: rgba(22, 24, 26, 0.045);
+  --rl-curve-stroke: rgba(22, 24, 26, 0.085);
+  --rl-backdrop-veil: rgba(22, 24, 26, 0.36);
+  --rl-shadow-modal: 0 16px 40px rgba(22, 24, 26, 0.16);
+}
+
+/* ==========================================================================
+   暗色次态：MATTE GRAPHITE DARK（6 阶纯净哑光中性冷石墨）
+   ========================================================================== */
+[data-rhine-mode='dark'] {
+  color-scheme: dark;
+
+  --rl-surface-recessed: #111214;
+  --rl-bg: #141517;
+  --rl-surface: #1b1d20;
+  --rl-surface-elevated: #26292e;
+  --rl-surface-hover: #30343a;
+  --rl-surface-pressed: #3a3f47;
+  --rl-surface-inverse: #f0f2f4;
+  --rl-surface-glass: rgba(27, 29, 32, 0.8);
+
+  --rl-ink: #f0f2f4;
+  --rl-ink-secondary: #a6adb6;
+  --rl-ink-muted: #7d8590;
+  --rl-ink-inverse: #141517;
+
+  --rl-grid: #2e3238;
+  --rl-border: #3e434b;
+  --rl-grid-strong: #6c737d;
+  --rl-control-bg: #26292e;
+  --rl-control-border: #3e434b;
+  --rl-control-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  --rl-accent-signal: #f2743b;
+  --rl-accent-ink: #131517;
+  --rl-accent-text: #f68e5e;
+  --rl-accent-soft: rgba(242, 116, 59, 0.16);
+
+  --rl-teal: #2cb5a6;
+  --rl-teal-text: #45cfc0;
+  --rl-teal-soft: rgba(44, 181, 166, 0.14);
+
+  --rl-focus-ring: #5ca0f2;
+
+  --rl-signal-nominal: #38b37c;
+  --rl-signal-nominal-soft: rgba(56, 179, 124, 0.16);
+  --rl-signal-standby: #9aa2ac;
+  --rl-signal-standby-soft: rgba(131, 140, 151, 0.18);
+  --rl-signal-caution: #e5a93c;
+  --rl-signal-caution-soft: rgba(229, 169, 60, 0.16);
+  --rl-signal-fault: #f06862;
+  --rl-signal-fault-soft: rgba(240, 104, 98, 0.16);
+
+  --rl-dot-grid-color: rgba(239, 241, 244, 0.045);
+  --rl-curve-stroke: rgba(239, 241, 244, 0.08);
+  --rl-backdrop-veil: rgba(0, 0, 0, 0.62);
+  --rl-shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.56);
+}
+
+/* ==========================================================================
+   基础重置与浏览器原生表面全主题化
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--rl-bg);
+  background-image: radial-gradient(var(--rl-dot-grid-color) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--rl-ink);
+  font-family: var(--rl-font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: var(--rl-text-body);
+}
+
+::selection {
+  background: var(--rl-accent-signal);
+  color: var(--rl-accent-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  caret-color: var(--rl-accent-signal);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--rl-ink-muted);
+  opacity: 1;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rl-focus-ring);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--rl-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--rl-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rl-border);
+  border-radius: var(--rl-radius-xs);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rl-grid-strong);
+}
+
+/* 固定全屏精密矢量背景 */
+.rl-curve-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--rl-curve-stroke);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
