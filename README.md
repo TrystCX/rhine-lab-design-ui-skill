@@ -16,6 +16,10 @@
 
 ![莱茵生命详情弹窗光学玻璃盖板 50% 状态](./docs/preview-optical-modal.png)
 
+**真实项目落地样片 — 明日方舟干员资料库（[TrystCX/arknights-operator-database](https://github.com/TrystCX/arknights-operator-database)）**
+
+![明日方舟干员资料库实拍样片](./docs/showcase-arknights-db.jpg)
+
 ## 核心设计特性
 
 - **100% 缩放直出饱满尺度（根治微缩通病）**：默认采用宽屏 `rem` 阶梯根字号（`16px → 17px → 18.5px → 20px`，仅作用于 `body` 的字号防坑规则），同时附带 `--rl-zoom` 备选方案及三条工程防坑铁律；1080p / 2K 屏保持默认 100% 缩放即可舒适阅读，无需手动放大到 150%。
@@ -80,7 +84,8 @@ npm run dev
 │   └── deploy-pages.yml     # GitHub Pages 自动构建与部署工作流
 ├── docs/
 │   ├── preview-main.png     # 1920×1080 亮色主界面实拍
-│   └── preview-optical-modal.png # 1920×1080 光学玻璃盖板 50% 状态实拍
+│   ├── preview-optical-modal.png # 1920×1080 光学玻璃盖板 50% 状态实拍
+│   └── showcase-arknights-db.jpg # 真实项目落地样片（明日方舟干员资料库）
 ├── SKILL.md                 # Skill 主入口：五大硬基准、三态调度与交付闭环
 ├── references/
 │   ├── visual-dna.md        # 100% 缩放宽屏阶梯、亮暗 6 阶令牌、6 级圆角与状态机
@@ -101,4 +106,4 @@ npm run dev
 
 ## 版权与范围声明
 
-本项目为非官方开源设计规范与原创示例，不代表鹰角网络（Hypergryph）或任何相关版权方。仓库内不含官方游戏截图、角色立绘、Logo 原文件或专有字体。详见 [NOTICE.md](./NOTICE.md) 与 [LICENSE](./LICENSE)。
+本项目为非官方开源设计规范与原创示例，不代表鹰角网络（Hypergryph）或任何相关版权方。仓库源码与 `demo/` 内不含官方游戏截图、角色立绘、Logo 原文件或专有字体；`docs/showcase-arknights-db.jpg` 为衍生社区工具的界面展示截屏，其中涉及的游戏角色头像版权归原版权方所有。详见 [NOTICE.md](./NOTICE.md) 与 [LICENSE](./LICENSE)。
