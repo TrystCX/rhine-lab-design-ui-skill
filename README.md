@@ -1,8 +1,20 @@
 # Rhine Lab Design UI Skill
 
-`rhine-lab-design-ui-skill` 是面向 AI 编码代理（Antigravity、Claude Code、Codex）的**莱茵生命本体（Rhine Lab Corporate Modern）**前端 UI 设计规范 Skill，内含一套可直接运行的 React + Vite 实战验证 Demo（[`demo/`](./demo)）。
+> **在线交互预览**：[https://trystcx.github.io/rhine-lab-design-ui-skill/](https://trystcx.github.io/rhine-lab-design-ui-skill/)（推荐在浏览器默认 **100% 缩放**下直接体验）
+
+`rhine-lab-design-ui-skill` 是面向 AI 编码代理（Antigravity、Claude Code、Codex）的**莱茵生命本体（Rhine Lab Corporate Modern）**前端 UI 设计规范 Skill，内含一套可直接运行且已部署至 GitHub Pages 的 React + Vite 实战验证 Demo（[`demo/`](./demo)）。
 
 > 核心目标：让每一次调用 Skill 都能稳定产出**默认 100% 缩放直出饱满比例、高明度洁净实验室冷白 / 6 阶哑光冷石墨双态、状态机完整且零 AI 模板味**的生产级现代科研界面。
+
+## 界面预览（100% 缩放亮色实拍）
+
+**主界面 — 档案检索工作台（1920×1080）**
+
+![莱茵生命科研档案终端亮色主界面](./docs/preview-main.png)
+
+**详情观察弹窗 — 局部物理光学玻璃盖板 50% 折射解密态（1920×1080）**
+
+![莱茵生命详情弹窗光学玻璃盖板 50% 状态](./docs/preview-optical-modal.png)
 
 ## 核心设计特性
 
@@ -42,7 +54,9 @@ cp -R SKILL.md references "$TARGET/"
 
 ## 运行验证 Demo
 
-`demo/` 是严格依照本 Skill 构建的莱茵生命科研档案终端（React 19 + TypeScript + Vite）：
+在线版：[https://trystcx.github.io/rhine-lab-design-ui-skill/](https://trystcx.github.io/rhine-lab-design-ui-skill/)（通过 GitHub Actions 自动构建发布）。
+
+本地运行 `demo/`（React 19 + TypeScript + Vite）：
 
 ```bash
 cd demo
@@ -62,6 +76,11 @@ npm run dev
 
 ```text
 .
+├── .github/workflows/
+│   └── deploy-pages.yml     # GitHub Pages 自动构建与部署工作流
+├── docs/
+│   ├── preview-main.png     # 1920×1080 亮色主界面实拍
+│   └── preview-optical-modal.png # 1920×1080 光学玻璃盖板 50% 状态实拍
 ├── SKILL.md                 # Skill 主入口：五大硬基准、三态调度与交付闭环
 ├── references/
 │   ├── visual-dna.md        # 100% 缩放宽屏阶梯、亮暗 6 阶令牌、6 级圆角与状态机

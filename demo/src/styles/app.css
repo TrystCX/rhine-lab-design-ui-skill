@@ -1605,6 +1605,7 @@
   gap: var(--rl-space-3);
   font-size: var(--rl-text-mono);
   color: var(--rl-ink-secondary);
+  white-space: nowrap;
 }
 
 .detail-telemetry {
